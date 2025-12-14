@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="projet.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="website icon" type="png" href="https://i.pinimg.com/736x/80/59/4a/80594a40be514b58b081f21de3976d5f.jpg">
+    <title>Réservation Cinéma</title>
+</head>
+<body>
+    <header>
+        <h1>Système de Réservation de Billets Cinéma</h1>
+        <p>Réservez vos places pour vos films préférés en quelques clics !</p>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#films">Films</a>
+            <a href="#reservation">Réservation</a>
+        </nav>
+    </header>
+    <div class="container">
+        <section id="accueil">
+            <h2>Accueil</h2>
+            <p>Bienvenue ! Sélectionnez un film et réservez vos sièges.</p>
+        </section>
+        
+        <section id="films" class="film-selection">
+            <h2>Sélection du Film</h2>
+            <label for="choix">Choisissez un film :</label>
+            <select id="choix" onchange="changerImage()">
+                <option value="0">Sélectionnez un film</option>
+                <option value="10">home alone - 10€</option>
+                <option value="12"> zootopia 2- 12€</option>
+                <option value="15">Titanic (1997) - 15€</option>
+            </select>
+            <div class="film-image">
+                <img id="image" src="https://i.pinimg.com/736x/80/59/4a/80594a40be514b58b081f21de3976d5f.jpg" alt="Image du film" width="300">
+            </div>
+        </section>
+        
+        <section id="reservation">
+            <h2>Plan de la Salle</h2>
+            <div class="salle" id="salle">
+                <!-- Généré dynamiquement par JS -->
+            </div>
+            <div class="reservation-details">
+                <p>Sièges sélectionnés : <span id="sieges-selectionnes">0</span></p>
+                <p>Prix total : <span id="prix-total">0</span> €</p>
+                <button id="confirmer">Confirmer la Réservation</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Données des sièges : 5 rangées x 10 colonnes
+        const rangées = 5;
+        const colonnes = 10;
+        const salle = document.getElementById('salle');
+        const choix = document.getElementById('choix');
+        const image = document.getElementById('image');
+        const siegesSelectionnes = document.getElementById('sieges-selectionnes');
+        const prixTotal = document.getElementById('prix-total');
+        const confirmerBtn = document.getElementById('confirmer');
+
+        let prixFilm = 0;
+        let selection = new Set(); // Ensemble des sièges sélectionnés
+
+        // Images des films (placeholders)
+        function changerImage() {
+  let choix = document.getElementById("choix").value;
+  let image = document.getElementById("image");
+
+  if (choix === "10") {
+    image.src = "https://i.pinimg.com/1200x/45/f2/30/45f2307668f4fe5dc45d8275698d2abf.jpg";
+    prixFilm = 10;
+  } 
+  else if (choix === "12") {
+    image.src = "https://i.pinimg.com/736x/04/a2/0a/04a20ac778f55f6ee55c0517a9c76a3a.jpg";
+    prixFilm = 12;
+
+} 
+  else if (choix === "15") {
+    image.src = "https://i.pinimg.com/736x/88/aa/1d/88aa1dce63c556c0f82237d65ed48852.jpg";
+   prixFilm = 15;
+    } 
+    else {
+        image.src = "https://i.pinimg.com/736x/80/59/4a/80594a40be514b58b081f21de3976d5f.jpg";
+        prixFilm = 0;
+    }
+
+    mettreAJourPrix();
+}
+        // Générer la salle
+        for (let r = 1; r <= rangées; r++) {
+            for (let c = 1; c <= colonnes; c++) {
+                const siege = document.createElement('button');
+                siege.classList.add('siege', 'disponible');
+                siege.textContent = `${r}-${c}`;
+                siege.dataset.rangée = r;
+                siege.dataset.colonne = c;
+                // Simuler quelques sièges réservés
+                if ((r + c) % 3 === 0) {
+                    siege.classList.remove('disponible');
+                    siege.classList.add('reserve');
+                }
+                siege.addEventListener('click', () => {
+                    if (siege.classList.contains('reserve')) return;
+                    const id = `${r}-${c}`;
+                    if (siege.classList.contains('selectionne')) {
+                        siege.classList.remove('selectionne');
+                        siege.classList.add('disponible');
+                        selection.delete(id);
+                    } else {
+                        siege.classList.remove('disponible');
+                        siege.classList.add('selectionne');
+                        selection.add(id);
+                    }
+                    mettreAJourPrix();
+                });
+                salle.appendChild(siege);
+            }
+        }
+
+        // Mettre à jour le prix
+        function mettreAJourPrix() {
+            siegesSelectionnes.textContent = selection.size;
+            prixTotal.textContent = selection.size * prixFilm;
+        }
+
+        // Confirmation
+        confirmerBtn.addEventListener('click', () => {
+            if (selection.size === 0) {
+                alert('Veuillez sélectionner au moins un siège.');
+                return;
+            }
+            const recap = `Réservation confirmée !\nSièges : ${Array.from(selection).join(', ')}\nPrix total : ${prixTotal.textContent} €`;
+            alert(recap);
+            // Réinitialiser
+            selection.clear();
+            document.querySelectorAll('.selectionne').forEach(s => {
+                s.classList.remove('selectionne');
+                s.classList.add('disponible');
+            });
+            mettreAJourPrix();
+        });
+    </script>
+</body>
+</html>

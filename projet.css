@@ -1,0 +1,147 @@
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            color: #4a4a4a;
+        }
+        header p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        nav {
+            margin-top: 15px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #0056b3;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .film-selection {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .film-selection label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        #film-select {
+            padding: 10px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .film-image {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .film-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .salle {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+            margin-bottom: 30px;
+            justify-items: center;
+        }
+        .siege {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .siege:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .disponible {
+            background-color: #28a745;
+            color: white;
+        }
+        .reserve {
+            background-color: #dc3545;
+            color: white;
+            cursor: not-allowed;
+        }
+        .selectionne {
+            background-color: #007bff;
+            color: white;
+        }
+        .reservation-details {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        .reservation-details p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        /* Responsive pour mobile */
+        @media (max-width: 600px) {
+            .salle {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .siege {
+                width: 35px;
+                height: 35px;
+                font-size: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
